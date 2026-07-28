@@ -1,0 +1,97 @@
+[2026-07-28 18:16:45.363] Monitoring active. Waiting for USB events...
+[2026-07-28 18:16:45.363] ================================================================================
+[2026-07-28 18:16:55.253] 🔌 NEW DEVICE CONNECTED [VID:PID: 0E8D:7961]:
+[2026-07-28 18:16:55.253]   Device ID: USB\VID_0E8D&PID_7961\000000000
+  Name: MediaTek Wi-Fi 6/6E Wireless USB LAN Card
+  Description: MediaTek Wi-Fi 6/6E Wireless USB LAN Card
+  Manufacturer: MediaTek, Inc.
+  Class: Net
+  Status: OK
+  VID:PID: 0E8D:7961
+  Hardware IDs: USB\VID_0E8D&PID_7961&REV_0100, USB\VID_0E8D&PID_7961
+[2026-07-28 18:16:55.270] --------------------------------------------------------------------------------
+[2026-07-28 18:16:57.715] 🔌 NEW DEVICE CONNECTED [VID:PID: N/A]:
+[2026-07-28 18:16:57.715]   Device ID: STORAGE\VOLUME\_??_USBSTOR#DISK&VEN_LGX&PROD_WIFI6&REV_2.30#12345FLB0U&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B}
+  Name: Том
+  Description: Том
+  Manufacturer: Microsoft
+  Class: Volume
+  Status: OK
+  Hardware IDs: STORAGE\Volume
+[2026-07-28 18:16:57.717] --------------------------------------------------------------------------------
+[2026-07-28 18:16:57.718] 🔌 NEW DEVICE CONNECTED [VID:PID: N/A]:
+[2026-07-28 18:16:57.718]   Device ID: SWD\WPDBUSENUM\_??_USBSTOR#DISK&VEN_LGX&PROD_WIFI6&REV_2.30#12345FLB0U&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B}
+  Name: Wifi Driver
+  Description: WIFI6
+  Manufacturer: LGX
+  Class: WPD
+  Status: OK
+[2026-07-28 18:16:57.718] --------------------------------------------------------------------------------
+[2026-07-28 18:16:57.719] 🚨 🚨 🚨  CAUGHT 'CLEAN' DEVICE (1111:1111)! 🚨 🚨 🚨
+[2026-07-28 18:16:57.720] >>> Это начальное состояние ДО активации драйвера! <<<
+[2026-07-28 18:16:57.720] 🔌 NEW DEVICE CONNECTED [VID:PID: 1111:1111]:
+[2026-07-28 18:16:57.720]   Device ID: USB\VID_1111&PID_1111\12345FLB0U
+  Name: Запоминающее устройство для USB
+  Description: Запоминающее устройство для USB
+  Manufacturer: USB-совместимое запоминающее устройство
+  Class: USB
+  Status: OK
+  VID:PID: 1111:1111
+  Hardware IDs: USB\VID_1111&PID_1111&REV_1001, USB\VID_1111&PID_1111
+[2026-07-28 18:16:57.721] --------------------------------------------------------------------------------
+[2026-07-28 18:16:57.722] 🔌 NEW DEVICE CONNECTED [VID:PID: N/A]:
+[2026-07-28 18:16:57.722]   Device ID: USBSTOR\DISK&VEN_LGX&PROD_WIFI6&REV_2.30\12345FLB0U&0
+  Name: LGX WIFI6 USB Device
+  Description: Дисковый накопитель
+  Manufacturer: (Стандартные дисковые накопители)
+  Class: DiskDrive
+  Status: OK
+  Hardware IDs: USBSTOR\DiskLGX_____WIFI6___________2.30, USBSTOR\DiskLGX_____WIFI6___________, USBSTOR\DiskLGX_____
+[2026-07-28 18:16:57.722] --------------------------------------------------------------------------------
+[2026-07-28 18:17:12.345] ❌ DEVICE DISCONNECTED [VID:PID: N/A]:
+[2026-07-28 18:17:12.345]   Device ID: STORAGE\VOLUME\_??_USBSTOR#DISK&VEN_LGX&PROD_WIFI6&REV_2.30#12345FLB0U&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B}
+  Name: Том
+  Description: Том
+  Manufacturer: Microsoft
+  Class: Volume
+  Status: OK
+  Hardware IDs: STORAGE\Volume
+[2026-07-28 18:17:12.349] --------------------------------------------------------------------------------
+[2026-07-28 18:17:12.350] ❌ DEVICE DISCONNECTED [VID:PID: N/A]:
+[2026-07-28 18:17:12.350]   Device ID: SWD\WPDBUSENUM\_??_USBSTOR#DISK&VEN_LGX&PROD_WIFI6&REV_2.30#12345FLB0U&0#{53F56307-B6BF-11D0-94F2-00A0C91EFB8B}
+  Name: Wifi Driver
+  Description: WIFI6
+  Manufacturer: LGX
+  Class: WPD
+  Status: OK
+[2026-07-28 18:17:12.351] --------------------------------------------------------------------------------
+[2026-07-28 18:17:12.352] ❌ DEVICE DISCONNECTED [VID:PID: 1111:1111]:
+[2026-07-28 18:17:12.352]   Device ID: USB\VID_1111&PID_1111\12345FLB0U
+  Name: Запоминающее устройство для USB
+  Description: Запоминающее устройство для USB
+  Manufacturer: USB-совместимое запоминающее устройство
+  Class: USB
+  Status: OK
+  VID:PID: 1111:1111
+  Hardware IDs: USB\VID_1111&PID_1111&REV_1001, USB\VID_1111&PID_1111
+[2026-07-28 18:17:12.352] --------------------------------------------------------------------------------
+[2026-07-28 18:17:12.354] ❌ DEVICE DISCONNECTED [VID:PID: N/A]:
+[2026-07-28 18:17:12.354]   Device ID: USBSTOR\DISK&VEN_LGX&PROD_WIFI6&REV_2.30\12345FLB0U&0
+  Name: LGX WIFI6 USB Device
+  Description: Дисковый накопитель
+  Manufacturer: (Стандартные дисковые накопители)
+  Class: DiskDrive
+  Status: OK
+  Hardware IDs: USBSTOR\DiskLGX_____WIFI6___________2.30, USBSTOR\DiskLGX_____WIFI6___________, USBSTOR\DiskLGX_____
+[2026-07-28 18:17:12.354] --------------------------------------------------------------------------------
+[2026-07-28 18:17:13.557] ❌ DEVICE DISCONNECTED [VID:PID: 0E8D:7961]:
+[2026-07-28 18:17:13.557]   Device ID: USB\VID_0E8D&PID_7961\000000000
+  Name: MediaTek Wi-Fi 6/6E Wireless USB LAN Card
+  Description: MediaTek Wi-Fi 6/6E Wireless USB LAN Card
+  Manufacturer: MediaTek, Inc.
+  Class: Net
+  Status: OK
+  VID:PID: 0E8D:7961
+  Hardware IDs: USB\VID_0E8D&PID_7961&REV_0100, USB\VID_0E8D&PID_7961
+[2026-07-28 18:17:13.558] --------------------------------------------------------------------------------
+[2026-07-28 18:17:17.602]

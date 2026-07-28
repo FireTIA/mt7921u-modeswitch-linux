@@ -1,0 +1,99 @@
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ sudo dmesg | head -n 30
+[ 4182.818580] usb 3-10: USB disconnect, device number 14
+[ 4189.517704] usb 3-10: new high-speed USB device number 15 using xhci_hcd
+[ 4189.644895] usb 3-10: New USB device found, idVendor=1111, idProduct=1111, bcdDevice=10.01
+[ 4189.644906] usb 3-10: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 4189.644910] usb 3-10: Product: M7921
+[ 4189.644914] usb 3-10: Manufacturer: AIC
+[ 4189.644917] usb 3-10: SerialNumber: 12345FLB0U
+[ 4189.646276] usb-storage 3-10:1.0: USB Mass Storage device detected
+[ 4189.646768] scsi host6: usb-storage 3-10:1.0
+[ 4190.658372] scsi 6:0:0:0: Direct-Access     LGX      WIFI6            2.30 PQ: 0 ANSI: 2
+[ 4190.658861] sd 6:0:0:0: Attached scsi generic sg3 type 0
+[ 4190.659625] sd 6:0:0:0: [sdc] 16104 512-byte logical blocks: (8.25 MB/7.86 MiB)
+[ 4190.659779] sd 6:0:0:0: [sdc] Write Protect is on
+[ 4190.659784] sd 6:0:0:0: [sdc] Mode Sense: 0b 00 80 08
+[ 4190.659917] sd 6:0:0:0: [sdc] No Caching mode page found
+[ 4190.659922] sd 6:0:0:0: [sdc] Assuming drive cache: write through
+[ 4190.662987]  sdc: sdc1
+[ 4190.663352] sd 6:0:0:0: [sdc] Attached SCSI removable disk
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ ls
+1111:1111  modeswitch_mt7921u.py
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ lsusb
+Bus 002 Device 002: ID 8087:8000 Intel Corp. Integrated Rate Matching Hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 8087:8008 Intel Corp. Integrated Rate Matching Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 002: ID 05e3:0626 Genesys Logic, Inc. USB3.1 Hub
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+>> Bus 003 Device 015: ID 1111:1111 Pandora International Ltd. M7921 << Storage mode
+Bus 003 Device 002: ID 05e3:0610 Genesys Logic, Inc. Hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ sudo python3 modeswitch_mt7921u.py 
+============================================================
+MediaTek MT7921U USB Modeswitch
+Storage (1111:1111) → WiFi (0E8D:7961)
+============================================================
+
+=== Статус устройства ===
+[STORAGE] VID=1111 PID=1111 — устройство в storage режиме, нужен modeswitch
+
+[*] Ищем устройство VID=1111 PID=1111 (Storage mode)...
+[+] Найдено устройство: bus=3 address=15
+    Manufacturer: AIC
+    Product: M7921
+    Serial: 12345FLB0U
+[*] Отключаем kernel driver (usb-storage)...
+[+] Kernel driver отключён
+[+] Bulk OUT EP: 0x01
+[+] Bulk IN  EP: 0x81
+
+[*] Отправляем magic packets для переключения режима...
+
+[*] Magic Packet 1 (VENDOR 0xFD, CDB[15]=0xF3, IN, 5 bytes):
+    CBW: 555342437956341205000000800010fd0000000000000000000000000000f3
+    CDB: fd0000000000000000000000000000f3
+[+] CBW1 отправлен (31 bytes)
+[+] Получен ответ (5 bytes): 4d37393231
+[+] CSW1: status=0 (GOOD)
+
+[*] Magic Packet 2 (VENDOR 0xFD, CDB[15]=0xF2, OUT, 0 bytes) — SWITCH COMMAND:
+    CBW: 555342437a56341200000000000010fd0000000000000000000000000000f2
+    CDB: fd0000000000000000000000000000f2
+[+] CBW2 отправлен (31 bytes)
+[+] CSW2 raw: 555342537a5634120000000000
+
+[*] Ждём переключения устройства...
+[+] WiFi устройство появилось (VID=0E8D PID=7961) через 1 сек!
+[+] УСПЕХ! Адаптер переключён в WiFi режим.
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 took 1s 
+╰─❯ lsusb
+Bus 002 Device 002: ID 8087:8000 Intel Corp. Integrated Rate Matching Hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 8087:8008 Intel Corp. Integrated Rate Matching Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 002: ID 05e3:0626 Genesys Logic, Inc. USB3.1 Hub
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 002: ID 05e3:0610 Genesys Logic, Inc. Hub
+>> Bus 003 Device 016: ID 0e8d:7961 MediaTek Inc. Wireless_Device << Wifi mode
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ sudo airmon-ng
+
+PHY     Interface       Driver          Chipset
+
+phy0    wlan1           mt76x2u         MediaTek Inc. MT7612U 802.11a/b/g/n/ac
+>>phy5    wlx688<****>    mt7921u         MediaTek Inc. Wireless_Device << Wifi mode
+
+
+╭─Ultra on Ultra-ServerE2670v3 in ~/Scripts/MT7921-TO-MT7961 
+╰─❯ 
